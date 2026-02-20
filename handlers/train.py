@@ -41,6 +41,7 @@ async def send_workout(target, data: dict, prefix: str = ""):
     Генерирует и отправляет тренировку.
     target может быть Message или CallbackQuery.
     """
+    # Генерация текста тренировки через YandexGPT
     workout_text = generate_workout(
         goal=data['goal'],
         level=data['level'],
@@ -49,13 +50,23 @@ async def send_workout(target, data: dict, prefix: str = ""):
         additional=data.get('additional', '')
     )
 
+    # Получаем ID пользователя и объект бота (для доступа к БД)
+    user_id = target.from_user.id
+    bot = target.bot
+
+    # Сохраняем тренировку в историю (БД)
+    await bot.db.save_workout(user_id, data, workout_text)
+
+    # Отправляем результат пользователю
     if isinstance(target, CallbackQuery):
+        # Для колбэка отправляем через message, потом закрываем
         await target.message.answer(
             f"{prefix}Тренировка:\n\n{workout_text}",
             reply_markup=again_kb()
         )
-        await target.answer()
+        await target.answer()  # обязательно закрываем callback, чтобы убрать "часики"
     else:
+        # Для обычного Message
         await target.answer(
             f"{prefix}Тренировка:\n\n{workout_text}",
             reply_markup=again_kb()
