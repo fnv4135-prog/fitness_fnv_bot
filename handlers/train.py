@@ -6,7 +6,7 @@ from aiogram.fsm.state import StatesGroup, State
 from aiogram.types import Message, CallbackQuery
 
 from keyboards.reply import main_menu, goal_kb, level_kb, inventory_kb, duration_kb, additional_kb
-from keyboards.inline import again_kb
+from keyboards.inline import again_kb, rating_kb, later_kb
 from utils.yandex_gpt import generate_workout
 
 router = Router()
@@ -36,12 +36,15 @@ STATE_ORDER = [
 
 
 # Вспомогательная функция отправки тренировки
+# В начале файла handlers/train.py добавь импорты:
+from keyboards.inline import again_kb, rating_kb, later_kb  # later_kb пока не используется, но пригодится
+
 async def send_workout(target, data: dict, prefix: str = ""):
     """
-    Генерирует и отправляет тренировку.
-    target может быть Message или CallbackQuery.
+    Генерирует и отправляет тренировку, сохраняет в БД,
+    затем предлагает пользователю оценить её.
     """
-    # Генерация текста тренировки через YandexGPT
+    # 1. Генерация текста тренировки
     workout_text = generate_workout(
         goal=data['goal'],
         level=data['level'],
@@ -50,26 +53,35 @@ async def send_workout(target, data: dict, prefix: str = ""):
         additional=data.get('additional', '')
     )
 
-    # Получаем ID пользователя и объект бота (для доступа к БД)
     user_id = target.from_user.id
     bot = target.bot
 
-    # Сохраняем тренировку в историю (БД)
-    await bot.db.save_workout(user_id, data, workout_text)
+    workout_id = await bot.db.save_workout(user_id, data, workout_text)
 
-    # Отправляем результат пользователю
+    # 4. Отправляем результат пользователю (текст тренировки + кнопка "Ещё вариант")
     if isinstance(target, CallbackQuery):
-        # Для колбэка отправляем через message, потом закрываем
         await target.message.answer(
             f"{prefix}Тренировка:\n\n{workout_text}",
             reply_markup=again_kb()
         )
-        await target.answer()  # обязательно закрываем callback, чтобы убрать "часики"
+        await target.answer()
     else:
-        # Для обычного Message
         await target.answer(
             f"{prefix}Тренировка:\n\n{workout_text}",
             reply_markup=again_kb()
+        )
+
+    # 5. Отдельным сообщением предлагаем оценить тренировку (используем workout_id)
+    # Определяем, куда отправлять: для CallbackQuery используем target.message, для Message — сам target
+    if isinstance(target, CallbackQuery):
+        await target.message.answer(
+            "🌟 Понравилась тренировка? Оцени её звёздочками!",
+            reply_markup=rating_kb(workout_id)
+        )
+    else:
+        await target.answer(
+            "🌟 Понравилась тренировка? Оцени её звёздочками!",
+            reply_markup=rating_kb(workout_id)
         )
 
 
@@ -205,6 +217,50 @@ async def process_additional(message: Message, state: FSMContext):
     # Удаляем временное сообщение
     await wait_msg.delete()
 
+
+@router.callback_query(F.data.startswith('rate_'))
+async def process_rating(callback: CallbackQuery):
+    # Формат: rate_123_5
+    parts = callback.data.split('_')
+    workout_id = int(parts[1])
+    rating = int(parts[2])
+
+    db = callback.bot.db
+    async with db.pool.acquire() as conn:
+        await conn.execute(
+            "UPDATE workouts SET rating = $1 WHERE id = $2",
+            rating, workout_id
+        )
+
+    # Редактируем сообщение с кнопками оценки, показываем благодарность
+    await callback.message.edit_text(
+        f"Спасибо за оценку {rating} ⭐! Это поможет нам стать лучше."
+    )
+
+    # Отправляем новое сообщение с главным меню
+    await callback.message.answer(
+        "Чем займёмся дальше?",
+        reply_markup=main_menu()
+    )
+
+    # Обязательно закрываем callback
+    await callback.answer()
+
+
+@router.callback_query(F.data.startswith('later_'))
+async def process_later(callback: CallbackQuery):
+    workout_id = int(callback.data.split('_')[1])  # можно не использовать, но для порядка
+
+    await callback.message.edit_text(
+        "Хорошо, напомню в следующий раз 😉"
+    )
+
+    await callback.message.answer(
+        "Чем займёмся дальше?",
+        reply_markup=main_menu()
+    )
+
+    await callback.answer()
 
 # Обработчик кнопки "🔄 Ещё вариант"
 @router.callback_query(F.data == "again")
