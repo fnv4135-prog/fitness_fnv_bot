@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-тренер в Telegram</title>
+    <!-- Tailwind CSS для быстрой стилизации -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Дополнительные стили -->
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+
+    <!-- Навигация (простая) -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-800">🏋️ AI-тренер</div>
+            <a href="https://t.me/fitness_fnv_bot" class="bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700 transition">Попробовать</a>
+        </div>
+    </nav>
+
+    <!-- Hero секция -->
+    <section class="gradient-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Персональный AI-тренер прямо в Telegram</h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto opacity-90">Забудьте об общих программах. Ваши тренировки теперь учитывают возраст, пол, инвентарь и даже проблемы со здоровьем.</p>
+            <a href="https://t.me/fitness_fnv_bot" class="bg-white text-indigo-600 text-lg px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block">Начать тренировку бесплатно →</a>
+            <p class="mt-4 text-sm opacity-75">3 бесплатные тренировки для знакомства</p>
+        </div>
+    </section>
+
+    <!-- Проблема и решение -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Почему обычные онлайн-тренировки не работают?</h2>
+                    <p class="text-gray-600 text-lg">Большинство программ в интернете — шаблонные. Они не знают, что у вас болят колени, нет штанги или вы хотите сосредоточиться на плечах. Результат — отсутствие прогресса и риск травм.</p>
+                </div>
+                <div class="bg-indigo-50 p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4">Наше решение</h3>
+                    <p class="text-gray-700 text-lg">Наш бот анализирует ваши данные перед каждой тренировкой. Он не просто выдает случайные упражнения, а составляет программу здесь и сейчас, под ваши текущие возможности и цели.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Возможности -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Умный алгоритм вместо скучных списков</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm feature-card transition">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-xl font-semibold mb-2">ИИ-тренер (YandexGPT)</h3>
+                    <p class="text-gray-600">Нейросеть выступает в роли опытного методиста, подбирая упражнения и нагрузку.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm feature-card transition">
+                    <div class="text-4xl mb-4">📝</div>
+                    <h3 class="text-xl font-semibold mb-2">Детальный профиль</h3>
+                    <p class="text-gray-600">Возраст, пол, цель, уровень, инвентарь и даже проблемы со здоровьем — бот учитывает всё.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm feature-card transition">
+                    <div class="text-4xl mb-4">📈</div>
+                    <h3 class="text-xl font-semibold mb-2">Прогрессия нагрузки</h3>
+                    <p class="text-gray-600">Бот помнит ваши предыдущие тренировки и предлагает увеличить вес или повторения.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm feature-card transition">
+                    <div class="text-4xl mb-4">🖼️</div>
+                    <h3 class="text-xl font-semibold mb-2">Визуализация упражнений</h3>
+                    <p class="text-gray-600">Картинки с правильной техникой (старт и финиш) для каждого упражнения.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm feature-card transition">
+                    <div class="text-4xl mb-4">⚙️</div>
+                    <h3 class="text-xl font-semibold mb-2">Контроль весов</h3>
+                    <p class="text-gray-600">Укажите свой рабочий вес — бот будет учитывать его в следующих тренировках.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm feature-card transition">
+                    <div class="text-4xl mb-4">🔔</div>
+                    <h3 class="text-xl font-semibold mb-2">Напоминания</h3>
+                    <p class="text-gray-600">Если вы отстаете от графика, бот сам напомнит, что пора потренироваться.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Для кого -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Идеально подходит для:</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-indigo-50 p-5 rounded-xl text-center">
+                    <span class="text-3xl">🏠</span>
+                    <p class="font-semibold mt-2">Новичков</p>
+                    <p class="text-sm text-gray-600">Безопасные программы с пояснениями</p>
+                </div>
+                <div class="bg-indigo-50 p-5 rounded-xl text-center">
+                    <span class="text-3xl">🏋️</span>
+                    <p class="font-semibold mt-2">Опытных</p>
+                    <p class="text-sm text-gray-600">Экономия времени и контроль прогрессии</p>
+                </div>
+                <div class="bg-indigo-50 p-5 rounded-xl text-center">
+                    <span class="text-3xl">💃</span>
+                    <p class="font-semibold mt-2">Девушек</p>
+                    <p class="text-sm text-gray-600">Акцент на ягодицы и бедра</p>
+                </div>
+                <div class="bg-indigo-50 p-5 rounded-xl text-center">
+                    <span class="text-3xl">👴</span>
+                    <p class="font-semibold mt-2">Людей 40+</p>
+                    <p class="text-sm text-gray-600">Учет возрастных ограничений</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Начать тренировку проще простого</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-indigo-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+                    <h3 class="text-xl font-semibold mb-2">Заполните анкету</h3>
+                    <p class="text-gray-600">Расскажите о себе, целях и здоровье в боте (это займёт 2 минуты).</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-indigo-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+                    <h3 class="text-xl font-semibold mb-2">Нажмите «Новая тренировка»</h3>
+                    <p class="text-gray-600">Выберите инвентарь и время.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-indigo-600 text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+                    <h3 class="text-xl font-semibold mb-2">Получите программу</h3>
+                    <p class="text-gray-600">Тренируйтесь, ставьте оценки и прогрессируйте.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзыв -->
+    <section class="py-16 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="text-5xl text-gray-300 mb-4">“</div>
+            <p class="text-xl italic text-gray-700">Попросил упор на спину, и бот выдал отличную программу с тягами и подтягиваниями. А когда я указал проблему с коленями, он убрал приседания и дал совет по технике. Реально работает!</p>
+            <p class="mt-4 font-semibold text-indigo-600">— Николай Ф., тренер и разработчик.</p>
+        </div>
+    </section>
+
+    <!-- Тарифы -->
+    <section class="py-16 bg-indigo-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-4">Начните с бесплатных тренировок</h2>
+            <p class="text-xl mb-8">У вас есть <span class="font-bold">3 бесплатные тренировки</span>, чтобы оценить все возможности бота.</p>
+            <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto text-gray-900">
+                <div class="bg-white p-6 rounded-xl">
+                    <h3 class="text-lg font-semibold">Пробный</h3>
+                    <p class="text-3xl font-bold my-2">0 ₽</p>
+                    <p class="text-gray-600">3 тренировки</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl scale-105 shadow-xl border-2 border-indigo-300">
+                    <h3 class="text-lg font-semibold">1 месяц</h3>
+                    <p class="text-3xl font-bold my-2">500 ₽</p>
+                    <p class="text-gray-600">Неограниченно</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl">
+                    <h3 class="text-lg font-semibold">3 месяца</h3>
+                    <p class="text-3xl font-bold my-2">1200 ₽</p>
+                    <p class="text-gray-600">Экономия 300 ₽</p>
+                </div>
+            </div>
+            <p class="mt-8 opacity-90">Оплата временно в ручном режиме. После активации вы получите доступ ко всем функциям.</p>
+            <a href="https://t.me/fitness_fnv_bot" class="mt-8 inline-block bg-white text-indigo-600 text-lg px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Попробовать бесплатно</a>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-10">Вопрос-ответ</h2>
+            <div class="space-y-6">
+                <div class="border-b pb-4">
+                    <p class="font-semibold text-lg">❓ Что делать после бесплатных тренировок?</p>
+                    <p class="text-gray-600 mt-2">Если вам понравилось, вы можете оформить подписку, написав администратору. Ссылка на него будет в боте.</p>
+                </div>
+                <div class="border-b pb-4">
+                    <p class="font-semibold text-lg">❓ Бот правда учитывает травмы?</p>
+                    <p class="text-gray-600 mt-2">Да. Если вы укажете проблемы (например, с коленями), AI исключит опасные упражнения или предложит безопасные альтернативы.</p>
+                </div>
+                <div class="border-b pb-4">
+                    <p class="font-semibold text-lg">❓ Нужно ли устанавливать приложение?</p>
+                    <p class="text-gray-600 mt-2">Нет. Бот работает прямо в Telegram, он всегда под рукой.</p>
+                </div>
+                <div class="pb-4">
+                    <p class="font-semibold text-lg">❓ Я девушка. У вас есть упражнения на ягодицы?</p>
+                    <p class="text-gray-600 mt-2">Да, база упражнений составлена с учётом пола. Для девушек AI будет чаще предлагать ягодичные мостики, выпады, отведения и другие нужные упражнения.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>© 2026 AI-тренер в Telegram. Все права защищены.</p>
+            <p class="mt-2 text-gray-400">По всем вопросам: @твой_юзернейм (Telegram)</p>
+        </div>
+    </footer>
+
+</body>
+</html>
